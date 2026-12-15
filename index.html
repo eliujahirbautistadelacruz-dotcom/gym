@@ -1,94 +1,101 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Pro Gym: Estilo Boyka</title>
-    <link rel="manifest" href='data:application/manifest+json,{"name":"Boyka Gym","short_name":"Boyka","start_url":"./index.html","display":"standalone","background_color":"#000","theme_color":"#000"}'>
-    <style>
-        :root { --bg: #000; --card: #0a0a0a; --accent: #38bdf8; --text: #fff; --done: #22c55e; }
-        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 20px; }
-        .app { max-width: 450px; margin: auto; }
-        .progress-bar { height: 4px; background: #222; margin-bottom: 20px; border-radius: 2px; }
-        #progress-fill { height: 100%; background: var(--accent); width: 0%; transition: 0.3s; }
-        .card { background: var(--card); padding: 20px; border-radius: 20px; border: 1px solid #222; margin-bottom: 20px; }
-        .exercise { padding: 15px 0; border-bottom: 1px solid #222; display: flex; align-items: center; cursor: pointer; }
-        .exercise.done { opacity: 0.4; }
-        .btn-rest { background: #111; color: var(--accent); border: 1px solid var(--accent); padding: 5px 10px; border-radius: 5px; font-size: 0.7rem; margin-left: 10px; }
-        .btn-nav { background: #111; border: 1px solid #333; color: white; padding: 10px 20px; border-radius: 12px; cursor: pointer; }
-    </style>
+<meta charset="utf-8">
+<title>Rutinas Universal Gym</title>
+<meta name="claude:search" content="Rutinas de gimnasio de lunes a viernes para dos personas, Jahir y Denis. Se elige quién entrena y la página muestra el plan del día con ejercicios, series y repeticiones, con casillas para marcar lo hecho. Pensada para Universal Gym Altamira, se ve bien en el celular.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500&display=swap">
+<style>
+:root{--bg:#eef1f4;--card:#fff;--ink:#14202b;--mute:#5b6773;--line:#d5dbe1;--accent:#1f5fff;--on:#fff;
+--hf:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--bf:"Barlow",system-ui,Arial,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171e;--card:#1a232c;--ink:#e9eef3;--mute:#9aa6b1;--line:#2c3844;--accent:#5b8cff}}
+:root[data-theme="dark"]{--bg:#10171e;--card:#1a232c;--ink:#e9eef3;--mute:#9aa6b1;--line:#2c3844;--accent:#5b8cff}
+:root[data-p="denis"]{--accent:#d63d78}
+@media (prefers-color-scheme:dark){:root[data-p="denis"]:not([data-theme="light"]){--accent:#f2709f}}
+:root[data-theme="dark"][data-p="denis"]{--accent:#f2709f}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.45 var(--bf);min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1,h2{font-family:var(--hf);font-weight:700;margin:0;line-height:1}
+.pick h1{font-size:44px;margin:12px 0 6px}
+.pick p{color:var(--mute);margin:0 0 22px}
+.who{display:grid;gap:14px}
+.who button{font-family:var(--hf);font-weight:700;font-size:40px;text-align:left;padding:22px 20px;border:0;border-radius:6px;color:var(--on);cursor:pointer}
+.who button small{display:block;font:400 16px var(--bf);opacity:.92;margin-top:6px}
+#bj{background:#1f5fff}#bd{background:#d63d78}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.top h1{font-size:38px;color:var(--accent)}
+.sw{background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:8px 12px;font:500 15px var(--bf);cursor:pointer}
+.days{display:flex;gap:6px;overflow-x:auto;margin-bottom:16px}
+.days button{flex:1;min-width:58px;padding:10px 4px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;font:700 20px var(--hf);cursor:pointer}
+.days button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+h2{font-size:30px;margin-bottom:4px}
+.sub{color:var(--mute);margin:0 0 14px}
+ul{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:6px}
+li{border-top:1px solid var(--line)}li:first-child{border-top:0}
+label{display:flex;gap:14px;align-items:center;padding:14px 16px;cursor:pointer}
+input{width:24px;height:24px;accent-color:var(--accent);flex:none}
+.n{flex:1}.s{font:700 22px var(--hf);color:var(--accent);white-space:nowrap}
+input:checked+.n{color:var(--mute);text-decoration:line-through}
+.end{margin-top:14px;padding:14px 16px;border-left:4px solid var(--accent);background:var(--card);border-radius:0 6px 6px 0}
+.end b{font-family:var(--hf);font-size:20px}
+.notes{margin-top:22px;color:var(--mute);font-size:15px}
+.notes p{margin:0 0 8px}
+[hidden]{display:none!important}
+</style>
 </head>
 <body>
-    <div class="app">
-        <div class="progress-bar"><div id="progress-fill"></div></div>
-        <div class="nav-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
-            <button class="btn-nav" onclick="changeDay(-1)">←</button>
-            <div id="day-name" style="font-weight:900; color:var(--accent); font-size: 1.1rem;"></div>
-            <button class="btn-nav" onclick="changeDay(1)">→</button>
-        </div>
-        <div id="routine-container"></div>
-        <button onclick="resetWeek()" style="background:none; border:none; color:#444; width:100%; font-size:0.7rem; margin-top:10px;">Resetear semana</button>
-    </div>
-
-    <script>
-        const rutinas = { 
-            1: { name: "LUNES: PECHO Y HOMBROS", ex: [{n:"Press Banca", eq:"Barra", s:"4x8 Pesado"}, {n:"Press Inclinado", eq:"Mancuernas", s:"4x10"}, {n:"Aperturas Polea", eq:"Cable", s:"3x12"}, {n:"Press Militar", eq:"Barra", s:"4x8"}, {n:"Elev. Laterales", eq:"Mancuernas", s:"4x15"}, {n:"Lagartijas Explosivas", eq:"Suelo", s:"Al fallo"}]}, 
-            2: { name: "MARTES: ESPALDA Y BÍCEP", ex: [{n:"Dominadas", eq:"Barra", s:"4 al fallo"}, {n:"Remo con Barra", eq:"Barra", s:"4x8-10"}, {n:"Remo al Mentón", eq:"Barra", s:"3x12"}, {n:"Curl Barra Z", eq:"Barra Z", s:"4x10"}, {n:"Curl Martillo", eq:"Mancuernas", s:"3x12"}]},
-            3: { name: "MIÉRCOLES: PIERNA Y AGILIDAD", ex: [{n:"Sentadilla Libre", eq:"Barra", s:"4x8"}, {n:"Prensa de Piernas", eq:"Máquina", s:"3x12"}, {n:"Zancadas", eq:"Mancuernas", s:"3x20 pasos"}, {n:"Saltos al Cajón", eq:"Cajón", s:"4x10"}, {n:"Elev. Piernas", eq:"Colgado", s:"4x15"}]},
-            4: { name: "JUEVES: TORSO DENSIDAD", ex: [{n:"Fondos Paralelas", eq:"Peso corporal", s:"4 al fallo"}, {n:"Press Plano", eq:"Mancuernas", s:"3x10"}, {n:"Remo 1 mano", eq:"Mancuerna", s:"3x10"}, {n:"Pájaros (Hombro post)", eq:"Mancuernas", s:"4x15"}, {n:"Planchas dinámicas", eq:"Suelo", s:"3x1 min"}]},
-            5: { name: "VIERNES: DÍA BOYKA (EXPLOSIVIDAD)", ex: [{n:"Burpees", eq:"Suelo", s:"5x15"}, {n:"Flexiones Diamante", eq:"Suelo", s:"4 al fallo"}, {n:"Sentadillas con Salto", eq:"Peso corporal", s:"4x15"}, {n:"Sombra (Boxing)", eq:"Fluidez", s:"10 rounds x 2 min"}]}
-        };
-
-        let currentDay = new Date().getDay() || 1; if(currentDay > 5) currentDay = 1;
-
-        function updateProgress() {
-            const total = document.querySelectorAll('.exercise').length;
-            const done = document.querySelectorAll('.exercise.done').length;
-            document.getElementById('progress-fill').style.width = (done/total)*100 + "%";
-        }
-
-        function toggleExercise(el, id) { 
-            el.classList.toggle('done'); 
-            localStorage.setItem(id, el.classList.contains('done')); 
-            updateProgress();
-        }
-
-        function restTimer() {
-            let s = 60;
-            const b = event.target;
-            const i = setInterval(() => {
-                b.innerText = --s + "s";
-                if(s<=0) { clearInterval(i); b.innerText = "60s"; }
-            }, 1000);
-        }
-
-        function resetWeek() { if(confirm("¿Borrar todo el progreso semanal?")) { localStorage.clear(); render(); } }
-
-        function render() {
-            const d = rutinas[currentDay]; document.getElementById('day-name').innerText = d.name;
-            const container = document.getElementById('routine-container'); container.innerHTML = "";
-            d.ex.forEach((e, idx) => {
-                const id = `d${currentDay}-e${idx}`;
-                container.innerHTML += `<div class="card exercise ${localStorage.getItem(id) === 'true' ? 'done' : ''}" onclick="toggleExercise(this, '${id}')">
-                    <div>
-                        <div style="font-size:0.7rem; color:var(--accent)">${e.eq}</div>
-                        <div style="font-size:1.1rem; font-weight:bold">${e.n}</div>
-                        <div style="color:#666; font-size:0.9rem">${e.s}</div>
-                    </div>
-                    <button class="btn-rest" onclick="event.stopPropagation(); restTimer()">60s</button>
-                </div>`;
-            });
-            updateProgress();
-        }
-
-        function changeDay(o) { currentDay += o; if(currentDay < 1) currentDay = 5; if(currentDay > 5) currentDay = 1; render(); }
-        
-        // Registro de Service Worker para modo offline
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register(new Blob([`
-                self.addEventListener('install', e => e.waitUntil(caches.open('boyka-gym-v1').then(c => c.addAll(['./index.html']))));
-                self.addEventListener('fetch', e => e.respondWith(caches.match(e.request).then(r => r || fetch(e.request))));
-            `], {type: 'text/javascript'}));
-        }
-        render();
-    </script>
+<main>
+<section class="pick" id="pick">
+<h1>¿Quién entrena hoy?</h1>
+<p>Elige tu nombre y te muestro tu rutina del día.</p>
+<div class="who">
+<button id="bj" type="button">Jahir</button>
+<button id="bd" type="button">Denis</button>
+</div>
+</section>
+<section id="plan" hidden>
+<div class="top"><h1 id="name"></h1><button class="sw" id="swap" type="button">Cambiar persona</button></div>
+<div class="days" id="days" role="tablist"></div>
+<p class="sub" id="sub"></p>
+<ul id="list"></ul>
+<div class="end"><b>Al final, juntos:</b> 10 min de caminadora inclinada o bici suave. En días de core, plancha, elevación de piernas y abdominales.</div>
+<div class="notes" id="notes"></div>
+</section>
+</main>
+<script>
+var D=["Lun","Mar","Mié","Jue","Vie"];
+var R={
+jahir:{name:"Jahir",sub:"Descansa 2-3 min en lo pesado y 60-90 s en accesorios.",days:[["",[["Sentadilla","5x5"],["Peso muerto rumano","4x8"],["Prensa de pierna","3x10"],["Curl femoral","3x12"],["Elevación de talones","4x15"]]],["",[["Press militar con barra","5x5"],["Elevaciones laterales","4x12-15"],["Press francés","3x10"],["Curl con barra","3x10"],["Curl martillo","3x12"],["Fondos en banco","3x10"]]],["",[["Dominadas o jalón al pecho","4x6-10"],["Remo con barra","4x6-8"],["Remo en polea baja","3x10"],["Face pull","3x15"],["Encogimientos","3x12"]]],["",[["Peso muerto","4x5"],["Zancadas con mancuernas","3x10 por pierna"],["Extensión de cuádriceps","3x12"],["Elevación de talones","3x15"],["Plancha","3x45 s"]]],["",[["Press de banca","4x6-8"],["Press inclinado con mancuernas","3x10"],["Aperturas o crossover","3x12"],["Press de hombro con mancuernas","3x10"],["Elevación de piernas o abdominales","3x12-15"]]]],
+notes:["En los ejercicios de 5x5 sube 2.5 kg cuando completes todas las series con buena técnica. En accesorios, sube peso al llegar al tope de repeticiones.","Las dos primeras semanas usa pesos ligeros en sentadilla, peso muerto y press militar, y pide al instructor que revise tu técnica.","Come un poco por arriba de lo que gastas, con proteína en cada comida, y duerme 7-8 horas."]},
+denis:{name:"Denis",sub:"Descansa 60-90 s entre series. Series x repeticiones.",days:[["",[["Hip thrust (barra o máquina)","4x10-12"],["Peso muerto rumano con mancuernas","3x10"],["Sentadilla sumo con mancuerna","3x12"],["Patada de glúteo en polea","3x12 por lado"],["Abducción de cadera en máquina","3x15"]]],["",[["Press de hombro con mancuernas ligeras","3x12"],["Elevaciones laterales","3x15"],["Tríceps en polea","3x12"],["Curl con mancuernas","3x12"],["Patada de tríceps","3x12"]]],["",[["Jalón al pecho","3x12"],["Remo en polea baja","3x12"],["Remo con mancuerna","3x12 por lado"],["Face pull ligero","3x15"],["Hiperextensiones","3x12"]]],["",[["Puente de glúteo con barra o mancuerna","4x12"],["Sentadilla búlgara","3x10 por pierna"],["Patada de glúteo en máquina","3x12 por lado"],["Abducción de cadera","3x15"],["Plancha","3x30 s"]]],["",[["Press de pecho en máquina","3x12"],["Press inclinado con mancuernas ligeras","3x10"],["Aperturas en máquina (pec deck)","3x12"],["Flexiones en banco","3x10"],["Elevación de piernas o abdominales","3x12"]]]],
+notes:["Sube peso cuando le salgan todas las repeticiones, en saltos chicos: 2.5 kg en barra o 1-2 kg en mancuernas.","Las dos primeras semanas usa pesos ligeros para aprender la técnica de cada máquina, sobre todo en hip thrust y peso muerto.","Come con superávit y proteína en cada comida. Si no sube de peso o se siente sin energía, conviene consultar a un médico o nutriólogo."]}
+};
+var who=null,day=0,$=function(i){return document.getElementById(i)};
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function today(){var g=new Date().getDay();return g>=1&&g<=5?g-1:0}
+function show(p){who=p;day=today();document.documentElement.dataset.p=p;$("pick").hidden=true;$("plan").hidden=false;ls("who",p);
+$("name").textContent=R[p].name;
+var d=$("days");d.innerHTML="";
+D.forEach(function(t,i){var b=document.createElement("button");b.type="button";b.textContent=t;b.setAttribute("role","tab");b.onclick=function(){day=i;draw()};d.appendChild(b)});
+$("notes").innerHTML=R[p].notes.map(function(n){return "<p>"+n+"</p>"}).join("");draw()}
+function draw(){var r=R[who],x=r.days[day];
+Array.prototype.forEach.call($("days").children,function(b,i){b.setAttribute("aria-selected",i===day)});
+$("sub").textContent=r.sub;
+var l=$("list");l.innerHTML="";
+x[1].forEach(function(e,i){var k=who+day+i,li=document.createElement("li"),lb=document.createElement("label"),c=document.createElement("input"),n=document.createElement("span"),s=document.createElement("span");
+c.type="checkbox";c.checked=ls(k)==="1";c.onchange=function(){ls(k,c.checked?"1":"0")};
+n.className="n";n.textContent=e[0];s.className="s";s.textContent=e[1];
+lb.appendChild(c);lb.appendChild(n);lb.appendChild(s);li.appendChild(lb);l.appendChild(li)})}
+$("bj").onclick=function(){show("jahir")};
+$("bd").onclick=function(){show("denis")};
+$("swap").onclick=function(){$("plan").hidden=true;$("pick").hidden=false;delete document.documentElement.dataset.p;ls("who","")};
+var g=ls("who");if(g==="jahir"||g==="denis")show(g);
+</script>
 </body>
 </html>
