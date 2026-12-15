@@ -42,10 +42,6 @@ label{display:flex;gap:14px;align-items:center;padding:14px 16px;cursor:pointer}
 input{width:24px;height:24px;accent-color:var(--accent);flex:none}
 .n{flex:1}.s{font:700 22px var(--hf);color:var(--accent);white-space:nowrap}
 input:checked+.n{color:var(--mute);text-decoration:line-through}
-.end{margin-top:14px;padding:14px 16px;border-left:4px solid var(--accent);background:var(--card);border-radius:0 6px 6px 0}
-.end b{font-family:var(--hf);font-size:20px}
-.notes{margin-top:22px;color:var(--mute);font-size:15px}
-.notes p{margin:0 0 8px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -64,13 +60,13 @@ input:checked+.n{color:var(--mute);text-decoration:line-through}
 <div class="days" id="days" role="tablist"></div>
 <p class="sub" id="sub"></p>
 <ul id="list"></ul>
-<div class="end"><b>Al final, juntos:</b> 10 min de caminadora inclinada o bici suave. En días de core, plancha, elevación de piernas y abdominales.</div>
-<div class="notes" id="notes"></div>
 </section>
 </main>
 <script>
 var D=["Lun","Mar","Mié","Jue","Vie"];
 var R={
+jahir:{name:"Jahir",sub:"Descansa 2-3 min en lo pesado y 60-90 s en accesorios.",days:[["",[["Sentadilla","5x5"],["Peso muerto rumano","4x8"],["Prensa de pierna","3x10"],["Curl femoral","3x12"],["Elevación de talones","4x15"]]],["",[["Press militar con barra","5x5"],["Elevaciones laterales","4x12-15"],["Press francés","3x10"],["Curl con barra","3x10"],["Curl martillo","3x12"],["Fondos en banco","3x10"]]],["",[["Dominadas o jalón al pecho","4x6-10"],["Remo con barra","4x6-8"],["Remo en polea baja","3x10"],["Face pull","3x15"],["Encogimientos","3x12"]]],["",[["Peso muerto","4x5"],["Zancadas con mancuernas","3x10 por pierna"],["Extensión de cuádriceps","3x12"],["Elevación de talones","3x15"],["Plancha","3x45 s"]]],["",[["Press de banca","4x6-8"],["Press inclinado con mancuernas","3x10"],["Aperturas o crossover","3x12"],["Press de hombro con mancuernas","3x10"],["Elevación de piernas o abdominales","3x12-15"]]]] },
+denis:{name:"Denis",sub:"Descansa 60-90 s entre series. Series x repeticiones.",days:[["",[["Hip thrust (barra o máquina)","4x10-12"],["Peso muerto rumano con mancuernas","3x10"],["Sentadilla sumo con mancuerna","3x12"],["Patada de glúteo en polea","3x12 por lado"],["Abducción de cadera en máquina","3x15"]]],["",[["Press de hombro con mancuernas ligeras","3x12"],["Elevaciones laterales","3x15"],["Tríceps en polea","3x12"],["Curl con mancuernas","3x12"],["Patada de tríceps","3x12"]]],["",[["Jalón al pecho","3x12"],["Remo en polea baja","3x12"],["Remo con mancuerna","3x12 por lado"],["Face pull ligero","3x15"],["Hiperextensiones","3x12"]]],["",[["Puente de glúteo con barra o mancuerna","4x12"],["Sentadilla búlgara","3x10 por pierna"],["Patada de glúteo en máquina","3x12 por lado"],["Abducción de cadera","3x15"],["Plancha","3x30 s"]]],["",[["Press de pecho en máquina","3x12"],["Press inclinado con mancuernas ligeras","3x10"],["Aperturas en máquina (pec deck)","3x12"],["Flexiones en banco","3x10"],["Elevación de piernas o abdominales","3x12"]]]] }
 };
 var who=null,day=0,$=function(i){return document.getElementById(i)};
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
@@ -79,7 +75,7 @@ function show(p){who=p;day=today();document.documentElement.dataset.p=p;$("pick"
 $("name").textContent=R[p].name;
 var d=$("days");d.innerHTML="";
 D.forEach(function(t,i){var b=document.createElement("button");b.type="button";b.textContent=t;b.setAttribute("role","tab");b.onclick=function(){day=i;draw()};d.appendChild(b)});
-$("notes").innerHTML=R[p].notes.map(function(n){return "<p>"+n+"</p>"}).join("");draw()}
+draw()}
 function draw(){var r=R[who],x=r.days[day];
 Array.prototype.forEach.call($("days").children,function(b,i){b.setAttribute("aria-selected",i===day)});
 $("sub").textContent=r.sub;
